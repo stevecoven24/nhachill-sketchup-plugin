@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhachill Studio · SketchUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Momo+Signature&family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass-panel" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/nhachill_studio.svg" alt="Nhachill">
+        <button class="collapse-button" id="collapseButton" title="Thu gọn thanh bên">‹</button>
+      </div>
+      <nav class="nav-list" aria-label="Điều hướng">
+        <button class="nav-link" data-label="Tổng quan"><span class="nav-icon">⌂</span><span class="nav-label">Tổng quan</span></button>
+        <button class="nav-link" data-label="Xabi"><span class="nav-icon">✦</span><span class="nav-label">Xabi</span></button>
+        <button class="nav-link" data-label="Tạo thiết kế"><span class="nav-icon">✧</span><span class="nav-label">Tạo thiết kế</span></button>
+        <button class="nav-link active" data-label="Công cụ"><span class="nav-icon grid-icon">▦</span><span class="nav-label">Công cụ</span></button>
+        <button class="nav-link" data-label="Thư viện"><span class="nav-icon">▣</span><span class="nav-label">Thư viện</span></button>
+        <button class="nav-link" data-label="VR Tour"><span class="nav-icon">◉</span><span class="nav-label">VR Tour</span></button>
+        <button class="nav-link" data-label="Hồ sơ"><span class="nav-icon">♙</span><span class="nav-label">Hồ sơ</span></button>
+      </nav>
+      <div class="credit-card">
+        <span>SketchUp Plugin</span>
+        <strong id="versionText">v0.6.1</strong>
+        <i><b></b></i>
+      </div>
+    </aside>
+
+    <section class="dashboard">
+      <header class="dashboard-header">
+        <div class="host-status"><span></span> SketchUp đã kết nối</div>
+        <div class="header-actions">
+          <button class="language-button">◎ <span>Tiếng Việt</span>⌄</button>
+          <button class="icon-button" title="Thông báo">♢</button>
+          <button class="studio-button" id="studioButton">Mở Studio ↗</button>
+          <button class="profile-button" id="accountButton" title="Đăng nhập Nhachill"><span id="accountInitials">NC</span></button>
+        </div>
+      </header>
+
+      <main class="page">
+        <header class="tools-page-header">
+          <div class="tools-heading">
+            <span class="tools-mark">✦</span>
+            <div><span class="eyebrow">NHACHILL AI STUDIO</span><h1>Công cụ</h1></div>
+          </div>
+          <span class="tool-total"><span>▦</span><b id="toolCount">0</b></span>
+        </header>
+
+        <section class="native-workbench glass-panel">
+          <header class="workbench-header">
+            <div class="bridge-copy">
+              <span class="bridge-icon">S</span>
+              <div>
+                <strong>Thiết kế trực tiếp từ SketchUp</strong>
+                <p>Chụp góc nhìn, chọn phong cách và render mà không rời plugin.</p>
+              </div>
+            </div>
+            <div class="native-session"><span id="nativeSessionDot"></span><b id="nativeSessionText">Chưa đăng nhập</b><button id="nativeLoginButton">Đăng nhập</button></div>
+          </header>
+          <div class="workbench-grid">
+            <article class="capture-card">
+              <div class="capture-stage" id="captureStage">
+                <img id="capturePreview" alt="Ảnh viewport SketchUp">
+                <div class="capture-empty" id="captureEmpty"><span>⌗</span><strong>Góc nhìn SketchUp</strong><small>Chụp viewport hiện tại để bắt đầu.</small></div>
+              </div>
+              <button class="secondary-button wide" id="captureButton">Chụp góc nhìn</button>
+              <span class="capture-state" id="captureState">Chưa có ảnh</span>
+            </article>
+            <form class="render-form" id="renderForm">
+              <label><span>Công cụ</span><select id="workflowSelect"><option value="">Đăng nhập để tải công cụ</option></select></label>
+              <div class="form-row">
+                <label><span>Phong cách</span><select id="presetSelect"><option value="">Không áp dụng phong cách</option></select></label>
+                <label><span>Không gian</span><select id="roomSelect"><option value="">Tự động</option></select></label>
+              </div>
+              <label><span>Yêu cầu thiết kế</span><textarea id="promptInput" rows="3" placeholder="Ví dụ: Phong cách Japandi, gỗ sáng, ánh sáng tự nhiên..."></textarea></label>
+              <div class="form-row">
+                <label><span>Chất lượng</span><select id="qualitySelect"><option value="">Mặc định</option><option value="standard">Standard</option><option value="pro">Pro</option></select></label>
+                <label><span>Tên thiết kế</span><input id="designNameInput" value="SketchUp View"></label>
+              </div>
+              <div class="quota-line"><span id="quotaText">Đăng nhập để đọc quota</span><span id="renderStatus">Sẵn sàng</span></div>
+              <div class="progress-track"><i id="renderProgress"></i></div>
+              <button class="primary-button render-button" id="renderButton" type="submit" disabled>✦ Render ngay</button>
+            </form>
+            <article class="result-card">
+              <div class="result-stage">
+                <img id="resultImage" alt="Kết quả Nhachill">
+                <div class="result-empty" id="resultEmpty"><span>✦</span><strong>Kết quả AI</strong><small>Ảnh render sẽ xuất hiện tại đây.</small></div>
+              </div>
+              <div class="result-buttons"><button class="secondary-button" id="saveResultButton" disabled>Lưu ảnh</button><button class="secondary-button" id="openResultButton" disabled>Mở ảnh ↗</button></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="tools-toolbar">
+          <label class="tools-search">
+            <span>Tìm công cụ</span>
+            <span class="search-control"><i>⌕</i><input id="searchInput" type="search" placeholder="Tên hoặc tác vụ…"><button id="clearSearch" title="Xóa tìm kiếm">×</button></span>
+          </label>
+          <div class="view-toggle" role="group" aria-label="Cách hiển thị">
+            <button class="active" title="Tất cả công cụ">▦ <span>Công cụ</span></button>
+            <button id="workflowButton" title="Theo quy trình">⌘ <span>Quy trình</span></button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+          <button class="filter-chip active" data-filter="all">Tất cả</button>
+          <button class="filter-chip" data-filter="concept">Ý tưởng</button>
+          <button class="filter-chip" data-filter="render">Render</button>
+          <button class="filter-chip" data-filter="plan">Mặt bằng</button>
+          <button class="filter-chip" data-filter="presentation">Trình bày</button>
+        </div>
+
+        <section class="tools-grid" id="toolsGrid" aria-live="polite"></section>
+        <section class="empty-state" id="emptyState" hidden>
+          <span>⌕</span><h2>Không tìm thấy công cụ phù hợp</h2><p>Thử từ khóa hoặc nhóm công cụ khác.</p>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <section class="auth-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <header><span class="modal-icon">✦</span><div><small>NHACHILL ACCOUNT</small><h2 id="authTitle">Đăng nhập Studio</h2></div><button id="authClose" aria-label="Đóng">×</button></header>
+      <div id="loginStep">
+        <label><span>Email hoặc username</span><input id="authEmail" autocomplete="username"></label>
+        <label><span>Mật khẩu</span><input id="authPassword" type="password" autocomplete="current-password"></label>
+        <button class="primary-button auth-submit" id="authLoginSubmit">Đăng nhập →</button>
+      </div>
+      <div id="otpStep" hidden>
+        <p>Mã OTP đã được gửi đến <strong id="otpEmail"></strong>.</p>
+        <label><span>Mã OTP</span><input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+        <button class="primary-button auth-submit" id="authOtpSubmit">Xác nhận OTP →</button>
+      </div>
+      <p class="auth-message" id="authMessage"></p>
+      <footer>Mật khẩu và OTP chỉ được gửi trực tiếp đến api.nhachill.ai và không được plugin lưu lại.</footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="toolModal" aria-hidden="true">
+    <section class="tool-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header><span class="modal-icon" id="modalIcon">✦</span><h2 id="modalTitle">Công cụ</h2><button id="modalClose" aria-label="Đóng">×</button></header>
+      <div class="modal-visual" id="modalVisual"></div>
+      <p id="modalDescription"></p>
+      <footer><button class="secondary-button" id="modalCancel">Đóng</button><button class="primary-button" id="modalOpen">Mở công cụ →</button></footer>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
